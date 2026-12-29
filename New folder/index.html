@@ -1,0 +1,185 @@
+﻿<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ບັນທຶກລາຍຮັບ-ລາຍຈ່າຍປະຈຳວັນ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Personal Finance</p>
+        <h1>ບັນທຶກລາຍຮັບ-ລາຍຈ່າຍ</h1>
+        <p class="hero-sub">ຈັດການເງິນປະຈຳວັນຂອງທ່ານ ຢ່າງງ່າຍດາຍ ພ້ອມຜູ້ຊ່ວຍວິເຄາະ AI</p>
+      </div>
+      <div class="hero-date">
+        <label for="datePicker">ວັນທີ</label>
+        <input type="date" id="datePicker" />
+      </div>
+    </header>
+
+    <section class="summary">
+      <div class="card summary-card income">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </div>
+        <div>
+          <p class="card-label">ລາຍຮັບທັງໝົດ</p>
+          <p class="card-value" id="totalIncome">0 ₭</p>
+        </div>
+      </div>
+      <div class="card summary-card expense">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </div>
+        <div>
+          <p class="card-label">ລາຍຈ່າຍທັງໝົດ</p>
+          <p class="card-value" id="totalExpense">0 ₭</p>
+        </div>
+      </div>
+      <div class="card summary-card balance">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M7 15h.01M11 15h2M6 5h12a3 3 0 013 3v8a3 3 0 01-3 3H6a3 3 0 01-3-3V8a3 3 0 013-3z"/></svg>
+        </div>
+        <div>
+          <p class="card-label">ເງິນຄົງເຫຼືອ</p>
+          <p class="card-value" id="totalBalance">0 ₭</p>
+        </div>
+      </div>
+    </section>
+
+    <main class="main-grid">
+      <section class="panel form-panel">
+        <div class="panel-header">
+          <h2>ເພີ່ມລາຍການ</h2>
+          <p class="panel-sub">ບັນທຶກລາຍຮັບ ຫຼື ລາຍຈ່າຍຂອງທ່ານ</p>
+        </div>
+        <form id="txForm" class="tx-form">
+          <div class="type-toggle">
+            <button type="button" class="type-btn active" data-type="expense" id="btnExpense">ລາຍຈ່າຍ</button>
+            <button type="button" class="type-btn" data-type="income" id="btnIncome">ລາຍຮັບ</button>
+          </div>
+          <input type="hidden" id="txType" value="expense" />
+
+          <div class="field">
+            <label for="txAmount">ຈຳນວນເງິນ (ກີບ)</label>
+            <input type="number" id="txAmount" min="0" step="1000" placeholder="ຕົວຢ່າງ: 50000" required />
+          </div>
+
+          <div class="field">
+            <label for="txCategory">ປະເພດ</label>
+            <select id="txCategory" required></select>
+          </div>
+
+          <div class="field">
+            <label for="txDate">ວັນທີ</label>
+            <input type="date" id="txDate" required />
+          </div>
+
+          <div class="field">
+            <label for="txNote">ໝາຍເຫດ (ບໍ່ບັງຄັບ)</label>
+            <input type="text" id="txNote" placeholder="ລາຍລະອຽດເພີ່ມເຕີມ" maxlength="80" />
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <span>ບັນທຶກລາຍການ</span>
+          </button>
+        </form>
+      </section>
+
+      <section class="panel ai-panel">
+        <div class="panel-header ai-header">
+          <div>
+            <div class="ai-badge">
+              <span class="ai-dot"></span>
+              AI ຜູ້ຊ່ວຍວິເຄາະ
+            </div>
+            <h2>ປະເມີນຄວາມພຽງພໍຂອງເງິນ</h2>
+            <p class="panel-sub">ວິເຄາະຈາກຂໍ້ມູນລາຍຮັບ-ລາຍຈ່າຍຂອງທ່ານ</p>
+          </div>
+        </div>
+
+        <div class="budget-row">
+          <label for="cashOnHandInput">ເງິນທີ່ມີຢູ່ປັດຈຸບັນ (ກີບ)</label>
+          <div class="budget-input-wrap">
+            <input type="number" id="cashOnHandInput" min="0" step="1000" placeholder="ປ້ອນຈຳນວນເງິນທີ່ມີຕອນນີ້" />
+            <button type="button" class="btn-secondary" id="saveCashBtn">ບັນທຶກ</button>
+          </div>
+        </div>
+
+        <div class="budget-row">
+          <label for="budgetInput">ງົບລາຍຈ່າຍຕໍ່ເດືອນ (ກີບ)</label>
+          <div class="budget-input-wrap">
+            <input type="number" id="budgetInput" min="0" step="10000" placeholder="ຕັ້ງງົບເດືອນຂອງທ່ານ" />
+            <button type="button" class="btn-secondary" id="saveBudgetBtn">ບັນທຶກ</button>
+          </div>
+        </div>
+
+        <div id="aiResult" class="ai-result">
+          <!-- Filled by JS -->
+        </div>
+      </section>
+    </main>
+
+    <section class="panel list-panel">
+      <div class="panel-header list-header">
+        <div>
+          <h2>ລາຍການປະຈຳວັນ</h2>
+          <p class="panel-sub" id="listSubtitle">ລາຍການທັງໝົດຂອງວັນທີເລືອກ</p>
+        </div>
+        <div class="filter-row">
+          <select id="filterCategory" class="filter-select">
+            <option value="all">ທຸກປະເພດ</option>
+          </select>
+          <select id="filterType" class="filter-select">
+            <option value="all">ທັງໝົດ</option>
+            <option value="income">ລາຍຮັບ</option>
+            <option value="expense">ລາຍຈ່າຍ</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="tx-table">
+          <thead>
+            <tr>
+              <th>ວັນທີ</th>
+              <th>ປະເພດ</th>
+              <th>ໝວດໝູ່</th>
+              <th>ໝາຍເຫດ</th>
+              <th class="right">ຈຳນວນເງິນ</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="txTableBody">
+          </tbody>
+        </table>
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">ບັນທຶກ</div>
+          <p class="empty-title">ຍັງບໍ່ມີລາຍການ</p>
+          <p class="empty-text">ເພີ່ມລາຍຮັບ ຫຼື ລາຍຈ່າຍລາຍການທຳອິດຂອງທ່ານໄດ້ເລີຍ</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel breakdown-panel">
+      <div class="panel-header">
+        <h2>ສະຫຼຸບຕາມໝວດໝູ່ (ເດືອນນີ້)</h2>
+        <p class="panel-sub">ເບິ່ງວ່າເງິນສ່ວນໃຫຍ່ໄປຢູ່ໃສ</p>
+      </div>
+      <div id="categoryBreakdown" class="breakdown-list"></div>
+    </section>
+
+    <footer class="footer">
+      <p>ຂໍ້ມູນຖືກເກັບໄວ້ໃນເຄື່ອງຂອງທ່ານ (Local Storage) &middot; ປອດໄພ ແລະ ເປັນສ່ວນຕົວ</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
